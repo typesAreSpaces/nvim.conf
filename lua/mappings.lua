@@ -19,6 +19,19 @@ set_keymap('o', '<C-g>', '<Esc>', opts)
 set_keymap('c', '<C-g>', '<C-c><Esc>', opts)
 set_keymap('i', '<C-g>', '<Esc>', opts)
 
+-- Reflow the current paragraph at 80 columns, keeping the cursor in place.
+local function wrap_paragraph()
+  local textwidth = vim.bo.textwidth
+  vim.bo.textwidth = 80
+  local ok, err = pcall(vim.cmd, 'normal! gwip')
+  vim.bo.textwidth = textwidth
+  if not ok then error(err) end
+end
+vim.keymap.set('n', '<C-x><C-w><C-p>', wrap_paragraph,
+  { silent = true, desc = 'Wrap paragraph at 80 columns' })
+vim.keymap.set('n', '<leader>q', wrap_paragraph,
+  { silent = true, desc = 'Wrap paragraph at 80 columns' })
+
 -- # Terminal:
 set_keymap('t', '<Esc>', '<C-\\><C-n>', opts)
 set_keymap('t', '<C-v><Esc>', '<Esc>', opts)

@@ -44,6 +44,8 @@ plugin updates.
 ## Behavior and customization
 
 - The leader and local leader are Space.
+- In normal mode, Space then `q` (or Ctrl-X Ctrl-W Ctrl-P) reflows the current
+  paragraph at 80 columns.
 - In insert mode, Ctrl-Space requests completion. With the menu visible, it
   expands an available snippet or selects the next item; Ctrl-J confirms.
 - Oil is the default directory explorer. NvimTree and Telescope's file browser
